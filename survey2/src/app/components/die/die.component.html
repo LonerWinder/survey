@@ -1,0 +1,23 @@
+<!-- 背景層：先抖動、再放大旋轉 -->
+<div class="bg"></div>
+
+<!-- GUI 層：紅色半透明 + 文字 + 按鈕，不會跟著轉 -->
+<div class="die">
+  <div class="content">
+    <div class="title">你死了！</div>
+    <div class="text">{{ message }}</div>
+    <div class="points">
+      <div class="pointA">分數：</div>
+      <div class="pointB">114514</div>
+    </div>
+  </div>
+  <div class="btns">
+    <app-button style="color: white;" [middleWidth]="['28', '回到表單列表']" [disabled]="!ready" (click)="backToList()"></app-button>
+    <app-button style="color: white;" [middleWidth]="['28', '登出']" [locked]="true"
+      (mouseenter)="tooltipVisible = true" (mouseleave)="tooltipVisible = false"
+      (mousemove)="onMouseMove($event)"></app-button>
+    <app-tooltip [visible]="tooltipVisible" [x]="tooltipX" [y]="tooltipY" class="tool_tips">
+      騙人的吧，怎麼不能登出？
+    </app-tooltip>
+  </div>
+</div>

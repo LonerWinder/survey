@@ -1,0 +1,80 @@
+// ===== 背景層 =====
+.bg {
+  position: fixed;
+  inset: -20%;
+  z-index: 10010;
+  background: url('/background/minecraft_church.jpg') center / cover no-repeat;
+  user-select: none;
+  // 依原版死亡錄影逐格量測：受傷順時針歪 13.7° → 回彈、往反方向轉到 -3.64°，同時放大到 1.1 倍
+  // 數字本身已含緩動曲線，所以用 linear；播完停在最後一格
+  animation: death 1s linear forwards;
+}
+
+@keyframes death {
+  0%   { transform: scale(1.000) rotate(0deg); }
+  3%   { transform: scale(1.005) rotate(13.7deg); }   /* 受傷：一瞬間順時針歪到最大 */
+  7%   { transform: scale(1.010) rotate(12.5deg); }
+  10%  { transform: scale(1.012) rotate(9.6deg); }
+  13%  { transform: scale(1.015) rotate(6.7deg); }
+  17%  { transform: scale(1.022) rotate(4.1deg); }
+  20%  { transform: scale(1.026) rotate(2.1deg); }
+  23%  { transform: scale(1.029) rotate(0.6deg); }
+  28%  { transform: scale(1.033) rotate(-0.6deg); }   /* 過水平，開始往反方向 */
+  33%  { transform: scale(1.038) rotate(-1.3deg); }
+  43%  { transform: scale(1.049) rotate(-1.8deg); }
+  58%  { transform: scale(1.063) rotate(-2.4deg); }
+  73%  { transform: scale(1.078) rotate(-2.9deg); }
+  88%  { transform: scale(1.092) rotate(-3.4deg); }
+  100% { transform: scale(1.100) rotate(-3.64deg); }  /* 停在這裡 */
+}
+
+// ===== GUI 層 =====
+.die {
+  position: fixed;
+  inset: 0;
+  z-index: 10011; // 疊在背景層上面
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6vh;
+  // MC 死亡畫面的紅色漸層（上淺下深）
+  background: linear-gradient(rgba(80, 0, 0, 0.38), rgba(128, 48, 48, 0.63));
+  font-family: "Minecraft", sans-serif;
+  color: white;
+  text-shadow: 0.25vh 0.25vh 0 #3f3f3f; // MC 的字陰影：往右下偏移、深灰色
+  user-select: none;
+  // 跟原版一樣瞬間出現，不淡入
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vh;
+}
+
+.title {
+  font-size: 8vh;
+}
+
+.text {
+  font-size: 2.4vh;
+}
+
+.points {
+  display: flex;
+  flex-direction: row;
+  font-size: 2.4vh;
+}
+
+.pointB {
+  color: #ffff55; // MC 的黃色（§e）
+}
+
+.btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5vh;
+}

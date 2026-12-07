@@ -1,0 +1,25 @@
+@if(page === now){
+<div class="outline">
+  <div class="surface">
+    <div class="block">
+      <div class="sign_face_this" (click)="change_page()">{{text}}</div>
+      <div class="sign_rod_this"></div>
+    </div>
+    <div class="block flower_this"></div>
+  </div>
+  <div class="ground_this">
+  </div>
+</div>
+}
+@else{
+<div class="outline">
+  <div class="surface">
+    <div class="block">
+      <div class="sign_face_not" (click)="change_page()">{{text}}</div>
+      <div class="sign_rod_not"></div>
+    </div>
+    <div class="block flower_not"></div>
+  </div>
+  <div class="ground_not"></div>
+</div>
+}

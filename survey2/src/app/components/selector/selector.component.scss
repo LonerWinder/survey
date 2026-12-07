@@ -1,0 +1,75 @@
+@font-face {
+  font-family: "Minecraft";
+  src: url("/fonts/Mojangles2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.grass_part {
+  height: 5vw;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/texture/podzol.png");
+  background-repeat: repeat;
+  background-position: center;
+  /* 直接指定背景圖片本身的絕對大小 */
+  background-size: 5vw auto;
+}
+.dirt_part {
+  height: 5vw;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/texture/dirt.png");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 5vw auto;
+  box-shadow:  0px 1vw 1vw black;
+}
+
+.survey_selector {
+  height: 15vh;
+  width: 95vw;
+  background-color: black;
+  border-radius: 2vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.three_part {
+  height: 10vw;
+  width: 25vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  gap: 1.3vw;
+}
+
+.input_search {
+  background-color: black;
+  height: 2.5vw;
+  width: 20vw;
+  border-style: solid;
+  border-color: gray;
+  border-width: 0.3vh;
+  color: white;
+  outline: none;
+  font-size: 2vh;
+  box-sizing: border-box;
+  font-family: "Minecraft", sans-serif;
+
+  &:focus {
+    border-color: white;
+  }
+}
+
+.button {
+  color: white;
+}

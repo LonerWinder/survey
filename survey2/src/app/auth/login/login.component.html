@@ -1,0 +1,48 @@
+<div class="auth_screen">
+  <img src="logo.png">
+  <div class="stone">
+    <div class="auth_panel">
+      <form class="auth_form" (ngSubmit)="onSubmit()" #loginForm="ngForm">
+        <label class="field_label" for="login_username">帳號</label>
+        <input
+          id="login_username"
+          name="username"
+          class="mc_field"
+          type="text"
+          [(ngModel)]="username"
+          required
+          autocomplete="off"
+          placeholder="請輸入帳號"
+        />
+
+        <label class="field_label" for="login_password">密碼</label>
+        <input
+          id="login_password"-
+          name="password"
+          class="mc_field"
+          type="password"
+          [(ngModel)]="password"
+          required
+          autocomplete="current-password"
+          placeholder="請輸入密碼"
+        />
+
+        <label class="field_label" for="login_password" style="color: transparent;">[]</label>
+        <div style="  height: 2.5vw; width: 30vw;"></div>
+
+        @if (errorMessage()) {
+          <div class="error_message">{{ errorMessage() }}</div>
+        }
+        @else {
+          <div class="error_message"></div>
+        }
+        <app-button type="submit" [disabled]="loginForm.invalid" [middleWidth]="['25','登入']" ></app-button>
+      </form>
+    </div>
+  </div>
+  <div class="switch_link" (click)="switchToRegister.emit()">
+    <div class="change_left"></div>
+    <div class="change_middle">還沒有帳號？<br>點此註冊</div>
+    <div class="change_right"></div>
+  </div>
+</div>

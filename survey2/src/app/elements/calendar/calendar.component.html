@@ -1,0 +1,47 @@
+<div class="app-calendar" [class.disabled]="disabled" [class.inline]="inline">
+  @if (inline) {
+  <div class="field static">
+    <span class="field-text" [class.placeholder]="!selected">{{ displayText }}</span>
+  </div>
+  } @else {
+  <button type="button" class="field" [disabled]="disabled" (click)="toggle()">
+    <span class="field-text" [class.placeholder]="!selected">{{ displayText }}</span>
+    <span class="field-icon" [class.open]="isOpen"></span>
+  </button>
+  }
+
+  @if (panelVisible) {
+  <div class="bg">
+    <div class="panel">
+      <div class="panel-inner">
+        <div class="cal-header">
+          <button type="button" class="nav prev" [disabled]="!canGoPrev" (click)="prevMonth()"
+            aria-label="上個月"></button>
+          <span class="title">{{ headerText }}</span>
+          <button type="button" class="nav next" [disabled]="!canGoNext" (click)="nextMonth()"
+            aria-label="下個月"></button>
+        </div>
+        <div class="cal-weekdays">
+          @for (w of weekdayLabels; track w) {
+          <div class="weekday">{{ w }}</div>
+          }
+        </div>
+        <div class="cal-grid">
+          @for (week of weeks; track $index) {
+          @for (cell of week; track cell.date.getTime()) {
+          <button type="button" class="day" [class.out]="!cell.inMonth" [class.today]="cell.isToday"
+            [class.selected]="cell.isSelected" [disabled]="cell.disabled" (click)="selectDay(cell)">
+            <span class="stack-count">{{ cell.date.getDate() }}</span>
+          </button>
+          }
+          }
+        </div>
+      </div>
+      <div class="panel-footer">
+        <app-button style="color: white;" [middleWidth]="['5','今天']" (click)="goToday();"></app-button>
+        <app-button style="color: white;" [middleWidth]="['5','取消']" (click)="close();"></app-button>
+      </div>
+    </div>
+  </div>
+  }
+</div>

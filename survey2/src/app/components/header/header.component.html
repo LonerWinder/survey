@@ -1,0 +1,13 @@
+<div class="bg">
+  <div class="web_title">
+    <img class="web_icon" src="face.png">
+    <div class="web_name">Ban's Survey</div>
+  </div>
+  <div class="signs">
+    @for(page of pages; track $index){
+    <app-sign [(now)]="page_now" [page]="page" [text]="page_names[page]"></app-sign>
+    }
+  </div>
+  <div style="width:5vw; height: 5vw;"></div>
+  <app-user></app-user>
+</div>

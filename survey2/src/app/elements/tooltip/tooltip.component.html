@@ -1,0 +1,21 @@
+<div class="tooltip-box" *ngIf="visible" [style.left.px]="leftPx" [style.top.px]="topPx">
+  <div class="outline">
+    <div class="top">
+      <div class="left_top"></div>
+      <div class="middle_top"></div>
+      <div class="right_top"></div>
+    </div>
+    <div class="middle">
+      <div class="left_middle"></div>
+      <div class="middle_middle">
+        <ng-content></ng-content>
+      </div>
+      <div class="right_middle"></div>
+    </div>
+    <div class="bottom">
+      <div class="left_bottom"></div>
+      <div class="middle_bottom"></div>
+      <div class="right_bottom"></div>
+    </div>
+  </div>
+</div>

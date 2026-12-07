@@ -1,0 +1,107 @@
+.outline {
+  width: 10vw;
+  height: 10vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+}
+
+.block {
+  width: 5vw;
+  height: 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+}
+
+.surface {
+  width: 10vw;
+  height: 5vw;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: end;
+}
+
+.ground_not {
+  width: 10vw;
+  height: 5vw;
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 5vw auto;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/texture/podzol.png');
+}
+
+.ground_this {
+  width: 10vw;
+  height: 5vw;
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 5vw auto;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/texture/grass_block.png');
+}
+
+.flower_not {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 5vw auto;
+  background-image: url('/texture/poppy.png');
+}
+
+.flower_this {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 5vw auto;
+  background-image: url('/texture/dandelion.png');
+}
+
+.sign_face_this {
+  width: 5vw;
+  height: 2.5vw;
+  background-image: url("/texture/dark_oak_planks.png");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 3vw auto;
+  color: white;
+  font-size: 1.1vw;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.sign_face_not {
+  width: 5vw;
+  height: 2.5vw;
+  background-image: url("/texture/oak_planks.png");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 3vw auto;
+  color: black;
+  font-size: 1.1vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.sign_rod_this {
+  width: 0.375vw;
+  height: 2vw;
+  background-image: url("/texture/dark_oak_log.png");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 3vw auto;
+}
+
+.sign_rod_not {
+  width: 0.375vw;
+  height: 2vw;
+  background-image: url("/texture/oak_log.png");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 3vw auto;
+}

@@ -1,0 +1,4 @@
+<app-selector [survey_data]="surveys" (dataEvent)="filtered = $event"></app-selector>
+<app-list [surveys_data]="filtered"></app-list>
+<router-outlet></router-outlet>
+

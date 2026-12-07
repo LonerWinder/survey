@@ -1,0 +1,203 @@
+@font-face {
+  font-family: "Minecraft";
+  src: url("/fonts/Mojangles2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.auth_screen {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #1e1e1e;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)),
+    url("/background/minecraft_church.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  font-family: "Minecraft", sans-serif;
+}
+
+.stone {
+  width: 49vw;
+  height: 27vw;
+  display: flex;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/texture/stone.png");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 5vw auto;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.deepslate {
+  width: 49vw;
+  height: 27vw;
+  display: flex;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/texture/deepslate.png");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 5vw auto;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.auth_panel {
+  width: 50.4vw;
+  height: 28vw;
+  flex-shrink: 0;
+  display: flex;
+  background-image: url("/gui/window.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth_title {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  margin-bottom: 3vh;
+}
+
+.auth_icon {
+  height: 4.5vh;
+  width: 4.5vh;
+  image-rendering: pixelated;
+}
+
+.auth_name {
+  color: white;
+  font-size: 2.6vh;
+}
+
+.auth_form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.field_label {
+  color: #cfcfcf;
+  font-size: 1.5vh;
+  margin-bottom: 0.6vh;
+  margin-top: 1vw;
+}
+
+.mc_field {
+  background-color: black;
+  height: 2.5vw;
+  width: 30vw;
+  border-style: solid;
+  border-color: gray;
+  border-width: 0.3vh;
+  color: white;
+  outline: none;
+  font-size: 2vh;
+  box-sizing: border-box;
+  font-family: "Minecraft", sans-serif;
+
+  &:focus {
+    border-color: white;
+  }
+}
+
+.mc_field::placeholder {
+  color: #8b8b8b;
+}
+
+.error_message {
+  width: 30vw;
+  height: 2vw;
+  color: #ff6b6b;
+  font-size: 1.5vh;
+  margin-bottom: 1.5vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success_message {
+  width: 30vw;
+  height: 2vw;
+  color: #7cff6b;
+  font-size: 1.5vh;
+  margin-bottom: 1.5vh;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mc_button {
+  margin-top: 1vh;
+  height: 5vh;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  color: white;
+  font-size: 1.8vh;
+  font-family: "Minecraft", sans-serif;
+}
+
+.mc_button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.switch_link {
+  margin-top: 2.5vh;
+  color: #78a7ff;
+  font-size: 1.5vh;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: row;
+  height:3vw;
+  width: 7vw;
+}
+
+.switch_link:hover {
+  text-decoration: underline;
+}
+
+
+.change_left{
+  width: 3vw;
+  height: 3vw;
+  background-image: url("/gui/notice_left.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.change_middle{
+  z-index: 2;
+  width: 1vw;
+  height: 3vw;
+  background-image: url("/gui/notice_middle.png");
+  background-repeat: no-repeat;
+  white-space: nowrap;
+  background-size: 3vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.change_right{
+  width: 3vw;
+  height: 3vw;
+  background-image: url("/gui/notice_right.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+}

@@ -1,0 +1,67 @@
+.time-picker {
+  display: flex;
+  align-items: center;
+  gap: 0vw;
+  font-family: "Minecraft", sans-serif;
+}
+
+.reel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0vw;
+}
+
+.arrow {
+  width: 2.5vw;
+  height: 2.5vw;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  background-image: url('/gui/move_up.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  &:hover {
+    background-image: url('/gui/move_up_highlighted.png');
+  }
+}
+
+.arrow.right {
+  transform: rotate(90deg);
+}
+
+.arrow.left {
+  transform: rotate(-90deg) scaleX(-1);
+}
+
+.value {
+  min-width: 2.2vw;
+  height: 2.5vw;
+  text-align: center;
+  font-size: 2vh;
+  color: #fff;
+  background-color: black;
+  border: 0.3vh solid gray;
+  padding: 0.1vw 0.3vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2vw;
+  font-family: inherit;
+  outline: none;
+  box-sizing: content-box;
+}
+
+.colon {
+  height: 2.5vw;
+  width: 2.5vw;
+  font-size: 2.2vh;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  user-select: none;
+}

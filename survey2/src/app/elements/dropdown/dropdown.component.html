@@ -1,0 +1,19 @@
+<div class="app-dropdown" [class.disabled]="disabled" [class.open]="isOpen">
+  <button type="button" class="field" [disabled]="disabled" (click)="toggle()">
+    <span class="field-text" [class.placeholder]="!selectedOption">{{ displayText }}</span>
+    <span class="field-icon" [class.open]="isOpen"></span>
+  </button>
+
+  @if (isOpen) {
+  <div class="list">
+    @for (o of options; track $index) {
+    <button type="button" class="row" [class.selected]="o.value === value" (click)="select(o)">
+      <span class="row-label">{{ o.label }}</span>
+      @if (o.info) {
+      <span class="row-info">{{ o.info }}</span>
+      }
+    </button>
+    }
+  </div>
+  }
+</div>

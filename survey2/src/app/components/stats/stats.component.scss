@@ -1,0 +1,467 @@
+@font-face {
+  font-family: "Minecraft";
+  src: url("/fonts/Mojangles2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+$ink: #3a2f1a;
+$ink-dim: rgba(58, 47, 26, 0.75);
+$line: rgba(58, 47, 26, 0.25);
+
+.bg {
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  // 和 edit 一樣蓋過右下角「+」按鈕（z-index: 1000）
+  z-index: 1100;
+}
+
+// ===== 書本外框（同 fill） =====
+
+.main {
+  height: 78vh;
+  width: 65vh;
+  background-image: url("/gui/book/book.png");
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1vh;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 5vw;
+}
+
+// ===== 頁面最頂端：選人 + 顯示方式 =====
+
+.toolbar {
+  width: 25vw;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5vw;
+  font-family: "Minecraft", sans-serif;
+}
+
+.modes {
+  height: 2.5vw; // 和 app-button 同高，沒有按鈕時也保留這個高度
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.3vw; // 要和 stats.component.ts 的 MODE_GAP 一致
+}
+
+// 寬度要和 stats.component.ts 的 TOOLBAR_WIDTH 一致
+.person_dropdown {
+  width: 23vw;
+}
+
+// ===== 內容 =====
+
+.content {
+  height: 24vw;
+  width: 25vw;
+  box-sizing: border-box;
+  padding: 0 1vw 1vw;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.8vw;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: $ink;
+  font-family: "Minecraft", sans-serif;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.survey_title {
+  font-size: 3vh;
+  font-weight: bold;
+  text-align: center;
+  user-select: none;
+}
+
+.section_title {
+  margin-top: 0.6vw;
+  padding-bottom: 0.3vw;
+  border-bottom: 0.15vh solid $line;
+  font-size: 2vh;
+  font-weight: bold;
+  user-select: none;
+}
+
+.block_title {
+  font-size: 2.2vh;
+  font-weight: bold;
+  user-select: none;
+}
+
+.block_subtitle {
+  font-size: 1.8vh;
+  color: $ink-dim;
+  user-select: none;
+}
+
+.info_row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  font-size: 1.7vh;
+  color: $ink-dim;
+  user-select: none;
+
+  span {
+    color: $ink;
+  }
+}
+
+.hint {
+  font-size: 1.4vh;
+  color: $ink-dim;
+  user-select: none;
+}
+
+.empty {
+  text-align: center;
+  font-size: 1.5vh;
+}
+
+.dim {
+  color: $ink-dim;
+}
+
+// ===== 分數分布 =====
+
+.bin_row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5vw;
+  font-size: 1.4vh;
+  user-select: none;
+}
+
+.bin_label {
+  width: 6.5vw;
+  flex-shrink: 0;
+}
+
+.bin_track {
+  flex: 1;
+  height: 1.2vw;
+  background-color: rgba(58, 47, 26, 0.1);
+}
+
+.bin_bar {
+  height: 100%;
+  box-shadow: inset 0 -0.3vw 0 rgba(0, 0, 0, 0.25); // 方塊底部的陰影
+}
+
+.bin_count {
+  width: 3vw;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+// ===== 填答者列表 =====
+
+.person_row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5vw;
+  padding: 0.3vw 0.4vw;
+  font-size: 1.6vh;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    background-color: rgba(58, 47, 26, 0.12);
+  }
+}
+
+.person_name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.person_time {
+  color: $ink-dim;
+  font-size: 1.4vh;
+}
+
+.person_score {
+  width: 3.5vw;
+  text-align: right;
+}
+
+// ===== 選項（同 fill） =====
+
+.choice_option,
+.legend_row,
+.number_row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6vw;
+  font-size: 1.6vh;
+}
+
+.choice_marker {
+  height: 1.6vw;
+  width: 1.6vw;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 0.2vh solid $ink;
+  background-color: rgba(255, 255, 255, 0.35);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.8vw;
+
+  &.checked {
+    background-image: url("/gui/check/accept.png");
+  }
+}
+
+.legend_row .choice_marker {
+  cursor: pointer;
+
+  &:hover {
+    border-color: #000;
+  }
+}
+
+.choice_text {
+  flex: 1;
+  user-select: none;
+  word-break: break-all;
+}
+
+.correct_icon {
+  height: 1.4vw;
+  width: 1.4vw;
+  flex-shrink: 0;
+  background-image: url("/gui/check/accept.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.6vw;
+}
+
+.count {
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.percent {
+  width: 3.5vw;
+  flex-shrink: 0;
+  text-align: right;
+  user-select: none;
+}
+
+// ===== 圓餅 =====
+
+.pie_wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.4vw 0;
+
+  &.invisible {
+    display: none;
+  }
+}
+
+.color_box {
+  height: 1.2vw;
+  width: 1.2vw;
+  flex-shrink: 0;
+  border: 0.2vh solid #1d1d21;
+  box-sizing: border-box;
+}
+
+.legend_row {
+  padding: 0.15vw 0.3vw;
+
+  &.hover {
+    background-color: rgba(58, 47, 26, 0.15);
+  }
+
+  &.off {
+    opacity: 0.45;
+  }
+}
+
+.tool_tips {
+  font-family: "Minecraft", sans-serif;
+  font-size: 2vh;
+}
+
+// ===== 每個人 =====
+
+.people_row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3vw;
+  padding-bottom: 0.5vw;
+  border-bottom: 0.15vh solid $line;
+}
+
+.people_name {
+  font-size: 1.6vh;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.people_answer {
+  font-size: 1.5vh;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.essay_text {
+  font-size: 1.6vh;
+  white-space: pre-wrap;
+  word-break: break-all;
+  padding: 0.4vw;
+  border: 0.2vh solid $line;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+// ===== 得分 =====
+
+.score {
+  margin-top: 0.4vw;
+  font-size: 1.8vh;
+  text-align: right;
+}
+
+.score_tag {
+  margin-left: 0.5vw;
+  font-weight: normal;
+  font-size: 1.4vh;
+}
+
+.full {
+  color: #3f7a12;
+}
+
+.zero {
+  color: #b02e26;
+}
+
+// ===== 還可以往下捲的提示（同 question 元件，不加漸層） =====
+
+.scroll_hint {
+  position: sticky;
+  bottom: 0;
+  flex-shrink: 0;
+  width: 100%;
+  height: 2.2vw;
+  margin-top: -2.2vw; // 不額外佔高度，避免提示本身又讓內容變長
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  animation: scroll-hint-bounce 1.1s ease-in-out infinite;
+}
+
+.scroll_hint_icon {
+  width: 2vw;
+  height: 2vw;
+  background-image: url("/gui/move_down.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+@keyframes scroll-hint-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translateY(0.3vw);
+    opacity: 1;
+  }
+}
+
+// ===== 翻頁（同 fill） =====
+
+.footer {
+  height: 1.95vw;
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.page {
+  user-select: none;
+  height: 1.95vw;
+  width: 12vw;
+  font-size: 2vh;
+  color: $ink-dim;
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+  justify-content: center;
+  font-family: "Minecraft", sans-serif;
+}
+
+.prev,
+.next {
+  height: 1.95vw;
+  width: 3.45vw;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  cursor: pointer;
+}
+
+.prev {
+  background-image: url("/gui/book/page_backward.png");
+
+  &:hover {
+    background-image: url("/gui/book/page_backward_highlighted.png");
+  }
+}
+
+.next {
+  background-image: url("/gui/book/page_forward.png");
+
+  &:hover {
+    background-image: url("/gui/book/page_forward_highlighted.png");
+  }
+}

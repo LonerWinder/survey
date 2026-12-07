@@ -1,0 +1,240 @@
+@font-face {
+  font-family: "Minecraft";
+  src: url("/fonts/Mojangles2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.bg {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/texture/netherrack.png");
+  background-size: 5vw;
+  background-repeat: repeat;
+  position: fixed;
+  height: 100vh;
+  width: 100vw;
+  inset: 0;
+  z-index: 10010; // 要高於 edit 的 .bg（10001）
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  height: 5vw;
+  width: 100vw;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+  justify-content: center;
+  background-image: url("/texture/netherrack.png");
+  background-size: 5vw;
+  background-repeat: repeat;
+}
+
+.header_buttons {
+  height: 3.9vw;
+  width: 0vw;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  overflow: visible;
+  z-index: 3001;
+}
+
+.survey_icon {
+  height: 4vw;
+  width: 4vw;
+  filter: drop-shadow(0.3vh 0.3vh 0px rgba(0, 0, 0, 0.5));
+}
+
+.survey_name {
+  height: 4vw;
+  font-size: 3vw;
+  color: white;
+  margin-left: 1vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Minecraft", sans-serif;
+  filter: drop-shadow(0.7vh 0.7vh 0px rgba(0, 0, 0, 0.5));
+}
+
+.content {
+  margin-top: 1vw;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 0vw;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  // 純捲動：可以滾，但不顯示捲軸
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.block {
+  height: 3vw;
+  width: 70vw;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1vw;
+  cursor: pointer;
+
+  &:focus {
+    border-style: solid;
+    border-width: 0.2vw;
+    border-color: gray;
+    background-color: black;
+  }
+}
+
+// 拖曳中被抓起來的那一列，跟著滑鼠移動的預覽外觀
+.block.cdk-drag-preview {
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 0 0.6vw rgba(255, 255, 255, 0.6);
+}
+
+// 拖曳中原本位置留下的佔位格
+.block.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.drag_handle {
+  width: 1.4vw;
+  height: 1.4vw;
+  margin-left: 1vw;
+  flex-shrink: 0;
+  background-image: url("/gui/drag_handle.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  cursor: grab;
+
+  &:hover {
+    background-image: url("/gui/drag_handle_highlighted.png");
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.block_type {
+  height: 3vw;
+  width: 8vw;
+  flex-shrink: 0;
+  font-size: 1.5vw;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  font-family: "Minecraft", sans-serif;
+}
+
+.block_title {
+  height: 3vw;
+  flex: 1;
+  min-width: 0;
+  font-size: 1.5vw;
+  color: white;
+  margin-left: 1vw;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: "Minecraft", sans-serif;
+}
+
+.delete_button {
+  height: 2.2vw;
+  width: 2.2vw;
+  flex-shrink: 0;
+  margin-right: 1vw;
+  background-image: url("/gui/check/reject.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  cursor: pointer;
+
+  &:hover {
+    background-image: url("/gui/check/reject_highlighted.png");
+  }
+}
+
+.footer {
+  height: 5vw;
+  width: 100vw;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-image: url("/texture/netherrack.png");
+  background-size: 5vw;
+  background-repeat: repeat;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 3vw;
+  margin-top: 1vw;
+}
+
+.error_message {
+  color: #ff6b6b;
+  font-family: "Minecraft", sans-serif;
+  font-size: 1.8vh;
+  text-shadow: 0 0 6px black;
+  text-align: center;
+  z-index: 1001;
+}
+
+.sky {
+  height: 5vw;
+  width: 100vw;
+  background-color: #331109;
+  display: flex;
+  align-items: center;
+  font-family: "Minecraft", sans-serif;
+}
+
+.plant {
+  height: 5vw;
+  width: 5vw;
+  background-size: 5vw;
+}
+
+.side_header {
+  height: 5vw;
+  width: 50vw;
+  background-size: 5vw;
+}
+
+.title {
+  height: 5vw;
+  width: 90vw;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}

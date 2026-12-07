@@ -1,0 +1,212 @@
+@font-face {
+  font-family: "Minecraft";
+  src: url("/fonts/Mojangles2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.server_block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7.5vw;
+  width: 100vw;
+  margin-top: 1vw;
+  user-select: none;
+}
+
+.icon,
+.join {
+  box-sizing: border-box;
+  height: 7vw;
+  width: 7vw;
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 7vw auto;
+}
+
+
+.server_outline {
+  height: 7.2vw;
+  width: 80vw;
+  position: relative;
+  display: flex;
+
+
+  &:hover .join {
+    background-image: url("/gui/join.png");
+
+    &:hover {
+      background-image: url("/gui/join_highlighted.png");
+    }
+  }
+
+  &:focus {
+    border-style: solid;
+    border-width: 0.2vw;
+    border-color: gray;
+    background-color: black;
+  }
+}
+
+.describe {
+  height: 7.2vw;
+  width: 50vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-left: 1vw;
+}
+
+.name {
+  height: 2vw;
+  width: 50vw;
+  font-family: "Minecraft", sans-serif;
+  color: white;
+  font-size: 1.5vw;
+}
+
+.start_time {
+  height: 2vw;
+  width: 50vw;
+  font-family: "Minecraft", sans-serif;
+  color: gray;
+  font-size: 1.5vw;
+}
+
+.end_time {
+  height: 2vw;
+  width: 50vw;
+  font-family: "Minecraft", sans-serif;
+  color: gray;
+  font-size: 1.5vw;
+}
+
+.state {
+  height: 2vw;
+  width: 23vw;
+  font-size: 1.5vw;
+  font-family: "Minecraft", sans-serif;
+  color: gray;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+}
+
+.img-wrapper {
+  display: inline-block;
+}
+
+.target-img {
+  width: 200px;
+  display: block;
+}
+
+.top {
+  height: 2vw;
+  width: 24vw;
+  display: flex;
+  flex-direction: row;
+}
+
+.top_left {
+  height: 2vw;
+  width: 2vw;
+  background-image: url("/gui/warn/warn_00.png");
+  background-size: 2vw;
+}
+
+.top_middle {
+  height: 2vw;
+  width: 20vw;
+  background-image: url("/gui/warn/warn_01.png");
+  background-size: 43.2vw;
+}
+
+.top_right {
+  height: 2vw;
+  width: 2vw;
+  background-image: url("/gui/warn/warn_02.png");
+  background-size: 2vw;
+}
+
+.middle {
+  height: 8vw;
+  width: 24vw;
+  display: flex;
+  flex-direction: row;
+}
+
+.middle_left {
+  height: 8vw;
+  width: 2vw;
+  background-image: url("/gui/warn/warn_10.png");
+  background-size: 2vw;
+}
+
+.middle_middle {
+  height: 8vw;
+  width: 20vw;
+  background-image: url("/gui/warn/warn_11.png");
+  background-size: 43.2vw;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Minecraft", sans-serif;
+  gap: 1vw;
+  text-align: center;
+}
+
+.middle_right {
+  height: 8vw;
+  width: 2vw;
+  background-image: url("/gui/warn/warn_12.png");
+  background-size: 2vw;
+}
+
+.bottom {
+  height: 2vw;
+  width: 24vw;
+  display: flex;
+  flex-direction: row;
+}
+
+.bottom_left {
+  height: 2vw;
+  width: 2vw;
+  background-image: url("/gui/warn/warn_20.png");
+  background-size: 2vw;
+}
+
+.bottom_middle {
+  height: 2vw;
+  width: 20vw;
+  background-image: url("/gui/warn/warn_21.png");
+  background-size: 43.2vw;
+}
+
+.bottom_right {
+  height: 2vw;
+  width: 2vw;
+  background-image: url("/gui/warn/warn_22.png");
+  background-size: 2vw;
+}
+
+.bg {
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}

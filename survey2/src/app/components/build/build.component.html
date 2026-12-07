@@ -1,0 +1,95 @@
+<div class="bg">
+  <div class="stone">
+    <div class="outline">
+      <div class="window_name">
+        <div style="width: 8.10vw; height: 1.1vw;"></div>
+        建立表單
+      </div>
+      <div class="icon_choose">
+        <div class="item_frame_outline" (click)="openIconChoose()" (mouseenter)="tooltipVisible = true"
+          (mouseleave)="tooltipVisible = false" (mousemove)="onMouseMove($event)">
+          <div class="item_frame_background">
+            <img class="icon" [src]="'/icons/' + icon + '.png'">
+          </div>
+        </div>
+        <app-tooltip [visible]="tooltipVisible" [x]="tooltipX" [y]="tooltipY" class="tool_tips">
+          點擊更換圖示
+        </app-tooltip>
+        <div class="description">
+          <input class="input" [(ngModel)]="title">
+          <div class="true_false">
+            <div class="tf">
+              @if(point){
+              <div class="check_accept" (click)="point=false"></div>
+              } @else {
+              <div class="check_reject" (click)="point=true"></div>
+              }
+              計分
+            </div>
+            <div class="tf">
+              @if(archive){
+              <div class="check_accept" (click)="archive=false"></div>
+              } @else {
+              <div class="check_reject" (click)="archive=true"></div>
+              }
+              封存
+            </div>
+            <app-button style="color: white;" [middleWidth]="['15','修改內容']" [locked]="true"
+              (click)="unopen(0)"></app-button>
+          </div>
+        </div>
+      </div>
+      <div class="unders">
+        <div class="time">
+          <app-calendar [(ngModel)]="start_date"></app-calendar>
+          <app-clock [hour]="start_hour" [minute]="start_minute" (timeChange)="onStartTimeChange($event)"></app-clock>
+        </div>
+        <div class="time">
+          <app-calendar [(ngModel)]="end_date" [min]="start_date"></app-calendar>
+          <app-clock [hour]="end_hour" [minute]="end_minute" (timeChange)="onEndTimeChange($event)"></app-clock>
+        </div>
+      </div>
+      <div class="stats_button">
+        <app-button style="color: white;" [middleWidth]="['15','查看結果']" [locked]="true"
+          (click)="unopen(1)"></app-button>
+        <app-button style="color: white;" [middleWidth]="['15','預覽表單']" [locked]="true"
+          (click)="unopen(2)"></app-button>
+      </div>
+    </div>
+  </div>
+  <div class="buttons">
+    <app-button style="color: white;" [middleWidth]="['15', saving ? '儲存中...' : '新增']" [disabled]="saving"
+      (click)="build()"></app-button>
+    <app-button style="color: white;" [middleWidth]="['15', '取消']" [disabled]="saving" (click)="cancel()"></app-button>
+  </div>
+  @if (error_message) {
+  <div class="error_message">{{ error_message }}</div>
+  }
+</div>
+@if(icon_choose){
+<div class="bg">
+  <div class="icon_slots">
+    <div class="chest_title">
+      <div class="chest_name">選擇圖示</div>
+      <div class="chest_leave">
+        <app-button [middleWidth]="['5', '取消']" (click)="icon_choose = false"></app-button>
+      </div>
+    </div>
+    <div class="icons">
+      @for (row of row_count; track $index) {
+      <div class="row">
+        @for (item of [].constructor(9); track $index) {
+        <img class="icon_" [src]="'/icons/' + (row * 9 + $index + 1) + '.png'"
+          (click)="chooseIcon(row * 9 + $index + 1)"
+          (mouseenter)="tooltipVisible = true; tooltipText = names[row * 9 + $index]"
+          (mouseleave)="tooltipVisible = false" (mousemove)="onMouseMove($event)">
+        }
+      </div>
+      }
+    </div>
+    <app-tooltip [visible]="tooltipVisible" [x]="tooltipX" [y]="tooltipY" class="tool_tips">
+      {{tooltipText}}
+    </app-tooltip>
+  </div>
+</div>
+}

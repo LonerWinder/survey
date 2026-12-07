@@ -1,0 +1,61 @@
+<div class="auth_screen">
+  <img src="logo.png">
+  <div class="deepslate">
+    <div class="auth_panel">
+      <form class="auth_form" (ngSubmit)="onSubmit()" #registerForm="ngForm">
+        <label class="field_label" for="register_username">帳號</label>
+        <input
+          id="register_username"
+          name="username"
+          class="mc_field"
+          type="text"
+          [(ngModel)]="username"
+          required
+          autocomplete="off"
+          placeholder="請設定帳號"
+        />
+
+        <label class="field_label" for="register_password">密碼</label>
+        <input
+          id="register_password"
+          name="password"
+          class="mc_field"
+          type="password"
+          [(ngModel)]="password"
+          required
+          autocomplete="off"
+          minlength="4"
+          placeholder="至少 4 個字元"
+        />
+
+        <label class="field_label" for="register_confirm">確認密碼</label>
+        <input
+          id="register_confirm"
+          name="confirmPassword"
+          class="mc_field"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          required
+          autocomplete="off"
+          placeholder="再輸入一次密碼"
+        />
+
+        @if (errorMessage()) {
+          <div class="error_message">{{ errorMessage() }}</div>
+        }
+        @else if (successMessage()) {
+          <div class="success_message">{{ successMessage() }}</div>
+        }
+        @else {
+          <div class="error_message"></div>
+        }
+        <app-button type="submit" [disabled]="registerForm.invalid" [middleWidth]="['25','註冊']" ></app-button>
+      </form>
+    </div>
+  </div>
+  <div class="switch_link" (click)="switchToLogin.emit()">
+    <div class="change_left"></div>
+    <div class="change_middle">已經有帳號了？<br>點此登入</div>
+    <div class="change_right"></div>
+  </div>
+</div>

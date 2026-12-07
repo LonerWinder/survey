@@ -1,0 +1,137 @@
+<div class="bg" style="gap:2vw">
+  <div class="main">
+    <div class="content">
+      @if (survey(); as s) {
+      <div class="survey_title">{{ s.survey_name }}</div>
+
+      @if (loading()) {
+      <div class="empty">讀取中...</div>
+      } @else if (load_error()) {
+      <div class="empty">{{ load_error() }}</div>
+      } @else if (result()) {
+      @if (result(); as r) {
+      <!-- 已經填寫過，或剛送出 -->
+      <div class="result">
+        <div class="result_title">{{ just_submitted() ? '已送出，謝謝你的填寫！' : '你已經填寫過這份問卷' }}</div>
+        @if (r.score !== null) {
+        <div class="result_score">得分：{{ r.score }} / {{ r.total }}</div>
+        }
+      </div>
+      }
+      } @else if (not_open()) {
+      <!-- 未開始 / 已結束 / 已封存，而且沒填過：只顯示提醒（填過的話上面會顯示得分） -->
+      <div class="result">
+        @switch (not_open()) {
+        @case ('未開始') {
+        <div class="result_title">這份問卷還沒開始</div>
+        <div class="result_score">開放時間：{{ s.survey_time.start_time | date:'yyyy年 MM月 dd日 HH:mm' }}</div>
+        }
+        @case ('已結束') {
+        <div class="result_title">這份問卷已經結束</div>
+        <div class="result_score">已於 {{ s.survey_time.end_time | date:'yyyy年 MM月 dd日 HH:mm' }} 結束</div>
+        }
+        @default {
+        <div class="result_title">這份問卷已經封存</div>
+        }
+        }
+      </div>
+      } @else if (current) {
+      @if (current; as b) {
+      <div class="block">
+        <div class="block_title">
+          {{ b.block_title }}
+          @if (b.block_type !== 'text' && (b.block_required ?? true)) {
+          <span class="required_mark">*</span>
+          }
+        </div>
+        @if (b.block_subtitle) {
+        <div class="block_subtitle">{{ b.block_subtitle }}</div>
+        }
+        @switch (b.block_type) {
+        @case ('essay') {
+        <textarea class="essay_input" [maxlength]="essay_max" [(ngModel)]="essay_answers[b.block_id]"></textarea>
+        <div class="essay_count">{{ (essay_answers[b.block_id] ?? '').length }} / {{ essay_max }}</div>
+        }
+        @case ('single_choice') {
+        @for (choice of (b.block_questions?.question_choice?.choice_choices || []); track choice.id) {
+        <div class="choice_option" (click)="selectSingle(b, choice.id)">
+          <div class="choice_marker" [class.checked]="isPicked(b, choice.id)"></div>
+          <div class="choice_text">{{ choice.text }}</div>
+        </div>
+        }
+        }
+        @case ('multiple_choice') {
+        @for (choice of (b.block_questions?.question_choice?.choice_choices || []); track choice.id) {
+        <div class="choice_option" (click)="toggleMultiple(b, choice.id)">
+          <div class="choice_marker" [class.checked]="isPicked(b, choice.id)"></div>
+          <div class="choice_text">{{ choice.text }}</div>
+        </div>
+        }
+        }
+        }
+      </div>
+      }
+      } @else {
+      <div class="empty">這份問卷還沒有題目</div>
+      }
+
+      } @else {
+      <div class="empty">目前沒有可以填寫的問卷</div>
+      }
+    </div>
+    @if (!result() && survey_length > 0) {
+    <div class="footer">
+      @if(now_page > 1) {
+      <div class="prev" (click)="now_page=now_page-1"></div>
+      }
+      @else {
+      <div class="prev" style="visibility:hidden"></div>
+      }
+      <div class="page">{{now_page}} / {{survey_length}}</div>
+      @if(now_page < survey_length) {
+      <div class="next" (click)="now_page=now_page+1"></div>
+      }
+      @else {
+      <div class="next" style="visibility:hidden"></div>
+      }
+    </div>
+    }
+  </div>
+  @if (submit_error()) {
+  <div class="submit_error">{{ submit_error() }}</div>
+  }
+  <div class="buttons">
+    @if (not_open() || result() || load_error() || survey_length === 0) {
+    <app-button style="color: white;" [middleWidth]="['5','關閉']" (click)="close()"></app-button>
+    } @else {
+    <app-button style="color: white;" [middleWidth]="['5','取消']" (click)="book_close()"></app-button>
+    <app-button style="color: white;" [middleWidth]="['5', submitting() ? '送出中...' : '送出']" [disabled]="submitting() || loading()" (click)="save()"></app-button>
+    }
+  </div>
+</div>
+
+@if (confirm_leave()) {
+<div class="bg">
+  <div class="top">
+    <div class="top_left"></div>
+    <div class="top_middle"></div>
+    <div class="top_right"></div>
+  </div>
+  <div class="middle">
+    <div class="middle_left"></div>
+    <div class="middle_middle" style="font-size: 2vh;">
+      離開將不會保存填寫進度<br>仍要離開？
+      <div class="buttons" style="gap:1vw">
+        <app-button style="color: white;" [middleWidth]="['2','是']" (click)="close()"></app-button>
+        <app-button style="color: white;" [middleWidth]="['2','否']" (click)="confirm_leave.set(false)"></app-button>
+      </div>
+    </div>
+    <div class="middle_right"></div>
+  </div>
+  <div class="bottom">
+    <div class="bottom_left"></div>
+    <div class="bottom_middle"></div>
+    <div class="bottom_right"></div>
+  </div>
+</div>
+}

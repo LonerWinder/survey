@@ -1,0 +1,317 @@
+@font-face {
+  font-family: "Minecraft";
+  src: url("/fonts/Mojangles2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.bg {
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  position: fixed;
+  inset: 0;
+  // 比右下角「+」新增按鈕（z-index: 1000）高，讓 own 開啟時的背景直接蓋住並擋掉點擊，
+  // 不需要額外對「+」按鈕做 disable 處理
+  z-index: 1100;
+  gap: 2vw
+}
+
+.outline {
+  width: 50.4vw;
+  height: 28vw;
+  flex-shrink: 0;
+  display: flex;
+  background-image: url("/gui/window.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+}
+
+.stone {
+  width: 49vw;
+  height: 27vw;
+  display: flex;
+  margin-top: calc(50vh - 15vw);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/texture/stone.png");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 5vw auto;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.error_message {
+  color: #ff6b6b;
+  font-family: "Minecraft", sans-serif;
+  font-size: 1.8vh;
+  text-shadow: 0 0 6px black;
+  z-index: 1001;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4vw;
+  width: 40.4vw;
+  z-index: 1001;
+}
+
+.item_frame_outline {
+  width: 6vw;
+  height: 6vw;
+  flex-shrink: 0;
+  display: flex;
+  background-image: url("/texture/birch_planks.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 8vw;
+  box-shadow: 0 0 15px black;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.item_frame_background {
+  width: 5vw;
+  height: 5vw;
+  flex-shrink: 0;
+  display: flex;
+  background-image: url("/texture/item_frame.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 8vw;
+  box-shadow: inset 0 0 15px black;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  width: 4vw;
+  height: 4vw;
+  flex-shrink: 0;
+  display: flex;
+  filter: drop-shadow(0px 0px 15px black);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.input {
+  background-color: black;
+  height: 2.5vw;
+  width: 32.5vw;
+  border-style: solid;
+  border-color: gray;
+  border-width: 0.3vh;
+  color: white;
+  outline: none;
+  font-size: 2vh;
+  box-sizing: border-box;
+  font-family: "Minecraft", sans-serif;
+
+  &:focus {
+    border-color: white;
+  }
+}
+
+.true_false {
+  height: 2.5vw;
+  width: 32.5vw;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.tf {
+  height: 2.5vw;
+  width: 6.25vw;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  font-size: 2vh;
+  color: white;
+  font-family: "Minecraft", sans-serif;
+  user-select: none;
+  gap: 0.7vw
+}
+
+.check_accept {
+  border-style: solid;
+  border-color: gray;
+  border-width: 0.3vh;
+  background-color: black;
+  height: 2.5vw;
+  width: 2.5vw;
+  background-image: url("/gui/check/accept.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 3vw;
+
+  &:hover {
+    background-image: url("/gui/check/accept_highlighted.png");
+    border-color: white;
+  }
+}
+
+.check_reject {
+  border-style: solid;
+  border-color: gray;
+  border-width: 0.3vh;
+  background-color: black;
+  height: 2.5vw;
+  width: 2.5vw;
+
+  &:hover {
+    border-color: white;
+  }
+}
+
+.description {
+  height: 6vw;
+  width: 32.5vw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vw;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon_choose {
+  height: 6vw;
+  width: 40.4vw;
+  margin-top: 0vw;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 2vw;
+}
+
+.unders {
+  width: 40.4vw;
+  margin-top: 1vw;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5vw;
+}
+
+.time {
+  width: 20vw;
+  height: 8vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1vw;
+}
+
+.tool_tips {
+  font-family: "Minecraft", sans-serif;
+  font-size: 2vh;
+}
+
+.icon_slots {
+  position: relative;
+  width: 52.8vw;
+  height: 23.4vw;
+  margin-top: 5.7vw;
+  display: flex;
+  background-image: url("/gui/icons.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  z-index: 1001;
+}
+
+.icons {
+  position: absolute;
+  width: 52.8vw;
+  height: 15.6vw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6vw;
+  top: 5.4vw;
+  left: 0vw;
+}
+
+.row {
+  width: 52.8vw;
+  height: 4.8vw;
+  display: flex;
+  flex-direction: row;
+  gap: 0.6vw;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon_ {
+  width: 4.8vw;
+  height: 4.8vw;
+
+  &:hover {
+    filter: drop-shadow(0px 0px 15px white);
+  }
+}
+
+.stats_button {
+  margin-top: 0.8vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5vw;
+}
+
+.chest_title {
+  width: 52.8vw;
+  height: 5.4vw;
+  display: flex;
+  align-items: center;
+}
+
+.chest_name {
+  width: 30vw;
+  height: 5.4vw;
+  display: flex;
+  align-items: end;
+  margin-left: 2.5vw;
+  margin-bottom: 2.5vw;
+  font-size: 2vw;
+  color: rgb(73, 73, 73);
+  font-family: "Minecraft", sans-serif;
+}
+
+.chest_leave {
+  width: 22.8;
+  height: 5.4vw;
+  margin-bottom: 2.5vw;
+  display: flex;
+  margin-left: 8.1vw;
+  align-items: end;
+}
+
+.window_name {
+  width: 52.8vw;
+  height: 5.7vw;
+  font-size: 1.5vw;
+  color: rgb(73, 73, 73);
+  font-family: "Minecraft", sans-serif;
+  margin-left: 6vw;
+}

@@ -1,0 +1,41 @@
+.bg {
+  height: 5vw;
+  width: 100vw;
+  background-color: #78a7ff;
+  display: flex;
+  align-items: center;
+  font-family: "Minecraft", sans-serif;
+}
+
+.web_title {
+  height: 5vw;
+  width: 50vw;
+  display: flex;
+  gap: 2vh;
+  margin-left: 1vw;
+  flex-direction: row;
+  justify-self: start;
+  align-items: center;
+}
+
+.web_icon {
+  height: 8vh;
+  width: 8vh;
+}
+
+.web_name {
+  height: 8vh;
+  width: 25vw;
+  color: white;
+  font-size: 6vh;
+  padding-top: 1vh;
+  filter: drop-shadow(0.7vh 0.7vh 0px rgba(0, 0, 0, 0.5));
+
+}
+
+.signs {
+  height: 5vw;
+  width: 30vw;
+  display: flex;
+  flex-direction: row;
+}

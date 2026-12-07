@@ -1,0 +1,21 @@
+@if (auth.isLoggedIn()) {
+<div class="bg">
+  <app-header></app-header>
+  <router-outlet></router-outlet>
+  <div class="add" (click)="build()">
+    <div class="add_symbol">
+    </div>
+  </div>
+</div>
+<!-- 填寫問卷：點擊別人「進行中」的問卷時由 server.component 呼叫 overlay.open() 開啟 -->
+@if (overlay.visible()) {
+<app-book [survey]="overlay.activeSurvey()"></app-book>
+}
+}
+@else {
+@if (authMode() === 'login') {
+<app-login (switchToRegister)="authMode.set('register')"></app-login>
+} @else {
+<app-register (switchToLogin)="authMode.set('login')"></app-register>
+}
+}

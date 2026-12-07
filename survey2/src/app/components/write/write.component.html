@@ -1,0 +1,60 @@
+<div class="bg">
+  <div class="sky">
+    <div class="plant"></div>
+    <div class="plant" style="background-image: url('/texture/crimson_roots.png');"></div>
+    <div class="title">
+      <img class="survey_icon" src="/icons/{{ survey?.Survey_icon }}.png">
+      <div class="survey_name">{{ survey?.survey_name }}</div>
+    </div>
+    <div class="plant" style="background-image: url('/texture/warped_fungus.png');"></div>
+    <div class="plant"></div>
+  </div>
+  <div class="header">
+    <div class="side_header" style="background-image: url('/texture/crimson_nylium_side.png');"></div>
+    <div class="header_buttons">
+      <app-button style="color: white;" [middleWidth]="['10','新增單選題']" [disabled]="saving"
+        (click)="addChoiceQuestion()"></app-button>
+      <app-button style="color: white;" [middleWidth]="['10','新增問答題']" [disabled]="saving"
+        (click)="addEssayQuestion()"></app-button>
+      <app-button style="color: white;" [middleWidth]="['10','新增多選題']" [disabled]="saving"
+        (click)="addMultipleQuestion()"></app-button>
+      <app-button style="color: white;" [middleWidth]="['10','新增說明欄']" [disabled]="saving"
+        (click)="addTextBlock()"></app-button>
+    </div>
+    <div class="side_header" style="background-image: url('/texture/warped_nylium_side.png');"></div>
+  </div>
+  <div class="content" cdkDropList [cdkDropListData]="blocks" (cdkDropListDropped)="onBlockDrop($event)">
+    @for(block of blocks; track block.block_id){
+    <div class="block" tabindex="0" cdkDrag (dblclick)="open($index)">
+      <div class="drag_handle" cdkDragHandle></div>
+      <div class="block_type">{{ block_type(block.block_type) }}</div>
+      <div class="block_title">{{ block.block_title }}</div>
+      <div class="delete_button" (click)="requestDeleteBlock($index, $event)"
+        (mouseenter)="delete_tooltip_visible = true" (mouseleave)="delete_tooltip_visible = false"
+        (mousemove)="onDeleteButtonMouseMove($event)"></div>
+    </div>
+    }
+  </div>
+  <app-tooltip [visible]="delete_tooltip_visible" [x]="delete_tooltip_x" [y]="delete_tooltip_y">刪除</app-tooltip>
+  <div class="footer">
+    <div class="buttons">
+      <app-button style="color: white;" [middleWidth]="['28', saving ? '儲存中...' : '儲存變更']" [disabled]="saving"
+        (click)="saveChanges()"></app-button>
+      <app-button style="color: white;" [middleWidth]="['28', '取消變更']" [disabled]="false"
+        (click)="close()"></app-button>
+    </div>
+    @if (error_message) {
+    <div class="error_message">{{ error_message }}</div>
+    }
+  </div>
+
+  @if(edit){
+  <app-question [surveyId]="surveyId" [this_block]="selected_block" [new_type]="new_type"
+    [scored]="survey?.survey_point ?? false" (saved)="onSaved($event)" (closed)="closeEdit()"></app-question>
+  }
+
+  @if (pending_delete_index !== null) {
+  <app-warn [text]="'確定要刪除這個題目嗎？'" [middleWidths]="[['2','是'],['2','否']]"
+    [functions]="[confirmDeleteBlock, cancelDeleteBlock]"></app-warn>
+  }
+</div>

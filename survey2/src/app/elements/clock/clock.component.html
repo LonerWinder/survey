@@ -1,0 +1,19 @@
+<div class="time-picker">
+  <div class="reel">
+    <button type="button" class="arrow left" (click)="changeHour(-1)" aria-label="小時-1"></button>
+    <input class="value" type="text" inputmode="numeric" maxlength="2" [ngModel]="pad(hour)"
+      (blur)="onHourInput($any($event.target).value)" (keydown.enter)="onHourInput($any($event.target).value)">
+    <button type="button" class="arrow right" (click)="changeHour(1)" aria-label="小時+1"></button>
+  </div>
+
+  <div class="colon">時</div>
+
+  <div class="reel">
+    <button type="button" class="arrow left" (click)="changeMinute(-1)" aria-label="分鐘-1"></button>
+    <input class="value" type="text" inputmode="numeric" maxlength="2" [ngModel]="pad(minute)"
+      (blur)="onMinuteInput($any($event.target).value)" (keydown.enter)="onMinuteInput($any($event.target).value)">
+    <button type="button" class="arrow right" (click)="changeMinute(1)" aria-label="分鐘+1"></button>
+  </div>
+
+  <div class="colon">分</div>
+</div>

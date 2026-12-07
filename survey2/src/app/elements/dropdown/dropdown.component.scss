@@ -1,0 +1,182 @@
+@font-face {
+  font-family: "Minecraft";
+  src: url("/fonts/Mojangles2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+$row-height: 2vw;
+$visible-rows: 6; // 超過這麼多列就在清單裡捲動
+$frame: #e0e0e0; // 外框（亮灰）
+$frame-width: 0.3vh;
+$text-shadow: 0.15vw 0.15vw 0 #3f3f3f;
+
+:host {
+  display: block;
+}
+
+.app-dropdown {
+  position: relative;
+  width: 100%;
+  font-family: "Minecraft", sans-serif;
+
+  &.disabled {
+    opacity: 0.6;
+  }
+}
+
+// ===== 欄位：深黑底、亮灰外框 =====
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5vw;
+  width: 100%;
+  height: $row-height;
+  padding: 0 0.8vw;
+  background-color: #101010;
+  border: $frame-width solid #a0a0a0;
+  margin: 0;
+  outline: none;
+  font: inherit;
+  color: #fff;
+  font-size: 1.8vh;
+  text-shadow: $text-shadow;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  &:hover:not(:disabled) {
+    border-color: $frame;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// 展開時外框維持亮色，和下面的清單接成一個框
+.app-dropdown.open .field {
+  border-color: $frame;
+}
+
+.field-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &.placeholder {
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+// ===== 會轉動的三角形（同 calendar 的 move_down.png）：展開時轉 180° =====
+
+.field-icon {
+  width: 1.6vw;
+  height: 1.6vw;
+  flex-shrink: 0;
+  background-image: url("/gui/move_down.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: transform 0.15s ease;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+// ===== 展開的清單：貼在欄位正下方，跟欄位共用外框 =====
+
+.list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: calc(#{$row-height} * #{$visible-rows});
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: $frame-width solid $frame;
+  border-top: none; // 上面接欄位的底線
+  background-color: #2b2b2b;
+  box-shadow: 0 0.3vw 0.5vw rgba(0, 0, 0, 0.45);
+
+  // Minecraft 風格捲軸：黑色軌道、亮灰方塊（右下有陰影）
+  scrollbar-width: thin;
+  scrollbar-color: #c6c6c6 #000;
+
+  &::-webkit-scrollbar {
+    width: 0.9vw;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #000;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c6c6c6;
+    box-shadow: inset -0.15vw -0.15vw 0 #808080;
+  }
+}
+
+.row {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5vw;
+  min-height: $row-height;
+  padding: 0 0.8vw;
+  background-color: #3c3c3c;
+  border: none;
+  margin: 0;
+  outline: none;
+  font: inherit;
+  font-size: 1.7vh;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  // 一列深一列淺
+  &:nth-child(even) {
+    background-color: #313131;
+  }
+
+  // 滑過去：亮黃色橫條，上下各一條更亮的邊
+  &:hover {
+    background-color: #d4b106;
+    box-shadow: inset 0 0.15vw 0 #f5d93a, inset 0 -0.15vw 0 #a88a00;
+  }
+
+  // 目前選取的：Minecraft 黃字
+  &.selected .row-label {
+    color: #ffff55;
+  }
+
+  &.selected:hover .row-label {
+    color: #fff;
+  }
+}
+
+.row-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: $text-shadow;
+}
+
+.row-info {
+  flex-shrink: 0;
+  font-size: 1.3vh;
+  color: rgba(255, 255, 255, 0.6);
+  text-shadow: $text-shadow;
+}
+
+.row:hover .row-info {
+  color: rgba(255, 255, 255, 0.85);
+}

@@ -1,0 +1,274 @@
+@font-face {
+  font-family: "Minecraft";
+  src: url("/fonts/Mojangles2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.app-calendar {
+  position: relative;
+  display: inline-block;
+  font-family: "Minecraft", sans-serif;
+
+  &.disabled {
+    opacity: 0.6;
+  }
+
+  &.inline {
+    display: block;
+    width: 100%;
+  }
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5vw;
+  min-width: 20vw;
+  height: 2.5vw;
+  padding: 0 0.8vw;
+  background-color: black;
+  border: solid;
+  border-color: gray;
+  border-width: 0.3vh;
+  margin: 0;
+  outline: none;
+  font: inherit;
+  color: #fff;
+  font-size: 2vh;
+  cursor: pointer;
+  image-rendering: pixelated;
+  box-sizing: border-box;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &.static {
+    cursor: default;
+  }
+}
+
+.app-calendar.inline .field {
+  width: 100%;
+}
+
+.field-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &.placeholder {
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+.field-icon {
+  width: 2vw;
+  height: 2vw;
+  flex-shrink: 0;
+  background-image: url("/gui/move_down.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: transform 0.15s ease;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-calendar:not(.inline) .panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  width: min(21vw, 64.9vh);
+  min-width: 220px;
+  filter: drop-shadow(0 0.3vw 0.5vw rgba(0, 0, 0, 0.45));
+}
+
+.app-calendar.inline .panel {
+  position: static;
+  width: 100%;
+  margin-top: 0.6vw;
+}
+
+.panel-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 700 / 755;
+  background-image: url("/gui/dates.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+
+.cal-header {
+  position: absolute;
+  top: 2.6%;
+  left: 5%;
+  width: 90%;
+  height: 10.6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cal-header .title {
+  font-size: 1.7vh;
+  color: #3a3a3a;
+  user-select: none;
+}
+
+.nav {
+  width: 1.1vw;
+  height: 1.1vw;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  background-image: url("/gui/move_up.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  &:hover:not(:disabled) {
+    background-image: url("/gui/move_up_highlighted.png");
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+.nav.prev {
+  transform: rotate(-90deg);
+}
+
+.nav.next {
+  transform: rotate(90deg);
+}
+
+.cal-weekdays {
+  position: absolute;
+  top: 14%;
+  left: 5%;
+  width: 90%;
+  height: 9%;
+  display: flex;
+}
+
+.weekday {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4vh;
+  color: #555;
+  user-select: none;
+}
+
+.cal-grid {
+  position: absolute;
+  top: 5.55vw;
+  left: 1.2vw;
+  width: 18.6vw;
+  height: 15.9vw;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  column-gap: 0.3vw;
+  row-gap: 0.3vw;
+}
+
+.day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  cursor: pointer;
+
+  &:hover:not(:disabled):not(.selected) {
+    background-color: rgba(255, 255, 255, 0.35);
+  }
+
+  &.out .stack-count {
+    opacity: 0.55;
+  }
+
+  &.today .stack-count {
+    color: #ffff55;
+  }
+
+  &.selected .stack-count {
+    color: #ff5555;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:disabled .stack-count {
+    opacity: 0.4;
+  }
+}
+
+.stack-count {
+  position: relative;
+  font-size: 1.2vw;
+  font-weight: normal;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0.15vw 0.15vw 0 #3f3f3f;
+  pointer-events: none;
+  font-family: "Minecraft", sans-serif;
+}
+
+.panel-footer {
+  display: flex;
+  gap: 1vw;
+  margin-top: 0.5vw;
+}
+
+.link {
+  border: none;
+  background-color: transparent;
+  padding: 0.15vw 0.3vw;
+  font-size: 1.4vh;
+  color: #eee;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    color: #fff;
+  }
+}
+.bg {
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  gap: 2vw
+}

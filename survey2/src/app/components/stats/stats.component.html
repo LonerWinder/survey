@@ -1,0 +1,207 @@
+<div class="bg" style="gap:2vw">
+  <div class="main">
+    <!-- 頁面最頂端：選人（app-dropdown）、顯示方式 -->
+    <div class="toolbar">
+      <app-dropdown class="person_dropdown" [options]="personOptions" [placeholder]="'全部填答者'"
+        [ngModel]="selected" (ngModelChange)="selectPerson($event)"></app-dropdown>
+      <!-- 這一列永遠佔位，沒有按鈕時也一樣，選單位置才不會跳動 -->
+      <div class="modes">
+        @if (current; as b) {
+        @if (selected === null) {
+        @for (m of modesOf(b); track m) {
+        <app-button style="color: white;" [middleWidth]="[modeWidth(b), modeNames[m]]"
+          [disabled]="modeOf(b) === m" (click)="setMode(b, m)"></app-button>
+        }
+        }
+        }
+      </div>
+    </div>
+
+    <div class="content" #scrollContent (scroll)="onContentScroll()">
+      @if (loading) {
+      <div class="empty">讀取中...</div>
+      } @else if (error_message) {
+      <div class="empty">{{ error_message }}</div>
+      } @else {
+      @if (stats; as s) {
+
+      @if (!current) {
+      <!-- ===== 第 1 頁：作答狀況 ===== -->
+      <div class="survey_title">{{ s.surveyName }}</div>
+
+      @if (selectedRespondent; as r) {
+      <div class="section_title">{{ r.userName }} 的作答</div>
+      <div class="info_row">填寫時間<span>{{ formatTime(r.time) }}</span></div>
+      @if (s.point) {
+      <div class="info_row">得分<span>{{ r.score ?? 0 }} / {{ s.total }}</span></div>
+      }
+      <div class="hint">翻頁查看他每一題的回答</div>
+      } @else {
+      <div class="info_row">回覆人數<span>{{ s.responseCount }}</span></div>
+
+      @if (s.responseCount === 0) {
+      <div class="empty">還沒有人填寫</div>
+      } @else {
+      @if (s.point) {
+      <div class="info_row">平均分<span>{{ fmt(averageScore ?? 0) }} / {{ s.total }}</span></div>
+      @if (bins.length > 0) {
+      <div class="section_title">分數分布</div>
+      @for (bin of bins; track bin.label; let i = $index) {
+      <div class="bin_row">
+        <div class="bin_label">{{ bin.label }}</div>
+        <div class="bin_track">
+          <div class="bin_bar" [style.width.%]="binWidth(bin.count)"
+            [style.background-color]="colors[i % colors.length]"></div>
+        </div>
+        <div class="bin_count">{{ bin.count }} 人</div>
+      </div>
+      }
+      }
+      }
+
+      <div class="section_title">填答者</div>
+      @for (r of s.respondents; track r.responseId) {
+      <div class="person_row" (click)="selectPerson(r.responseId)">
+        <div class="person_name">{{ r.userName }}</div>
+        <div class="person_time">{{ formatTime(r.time) }}</div>
+        @if (s.point) {
+        <div class="person_score">{{ r.score ?? 0 }} 分</div>
+        }
+      </div>
+      }
+      }
+      }
+
+      } @else {
+      @if (current; as b) {
+      <!-- ===== 每頁一題 ===== -->
+      <div class="block_title">{{ b.title }}</div>
+      @if (b.subtitle) {
+      <div class="block_subtitle">{{ b.subtitle }}</div>
+      }
+      <div class="info_row">作答人數<span>{{ b.answers.length }} / {{ s.responseCount }}</span></div>
+      @if (b.scorable) {
+      <div class="info_row">答對率<span>{{ correctRate(b) }}%（配分 {{ b.point }}）</span></div>
+      }
+
+      @if (selectedRespondent; as r) {
+      <!-- 只看某一個人 -->
+      @let a = answerOf(b, r.responseId);
+      <div class="section_title">{{ r.userName }} 的回答</div>
+      @if (!a) {
+      <div class="empty">（未作答）</div>
+      } @else if (b.type === 'ESSAY') {
+      <div class="essay_text">{{ a.text }}</div>
+      } @else {
+      @for (o of b.options; track o.optionId) {
+      <div class="choice_option">
+        <div class="choice_marker" [class.checked]="isPicked(a, o.optionId)"></div>
+        <div class="choice_text">{{ o.text }}</div>
+        @if (s.point && o.answer) {
+        <div class="correct_icon"></div>
+        }
+      </div>
+      }
+      @if (b.scorable) {
+      <div class="score" [class]="scoreClass(b, a)">得分 {{ a.score ?? 0 }} / {{ b.point }}</div>
+      }
+      }
+
+      } @else {
+      @switch (modeOf(b)) {
+
+      @case ('pie') {
+      @if (pieEmpty) {
+      <div class="empty">{{ b.answers.length === 0 ? '還沒有人作答' : '沒有勾選要顯示的選項' }}</div>
+      }
+      <div class="pie_wrap" [class.invisible]="pieEmpty" (mousemove)="onMouseMove($event)">
+        <app-pixel-pie [values]="pieValues" (hover)="onPieHover($event)"></app-pixel-pie>
+      </div>
+      <app-tooltip [visible]="hoverIndex >= 0" [x]="tooltipX" [y]="tooltipY" class="tool_tips">
+        @if (b.options[hoverIndex]; as o) {
+        {{ o.text }}：{{ countOf(b, o.optionId) }} 票（{{ percentOf(b, o.optionId) }}%）
+        }
+      </app-tooltip>
+      @for (o of b.options; track o.optionId; let i = $index) {
+      <div class="legend_row" [class.hover]="hoverIndex === i" [class.off]="isHidden(b, o.optionId)">
+        <div class="choice_marker" [class.checked]="!isHidden(b, o.optionId)" (click)="toggleOption(b, o.optionId)">
+        </div>
+        <div class="color_box" [style.background-color]="colors[i % colors.length]"></div>
+        <div class="choice_text">{{ o.text }}</div>
+        @if (s.point && o.answer) {
+        <div class="correct_icon"></div>
+        }
+        <div class="count">{{ countOf(b, o.optionId) }} 票</div>
+      </div>
+      }
+      }
+
+      @case ('number') {
+      @for (o of b.options; track o.optionId) {
+      <div class="number_row">
+        <div class="choice_text">{{ o.text }}</div>
+        @if (s.point && o.answer) {
+        <div class="correct_icon"></div>
+        }
+        <div class="count">{{ countOf(b, o.optionId) }} 票</div>
+        <div class="percent">{{ percentOf(b, o.optionId) }}%</div>
+      </div>
+      }
+      @if (b.type === 'MULTIPLE') {
+      <div class="hint">百分比 = 選擇人數 ÷ 作答人數，加總可能超過 100%</div>
+      }
+      }
+
+      @case ('people') {
+      @if (s.responseCount === 0) {
+      <div class="empty">還沒有人填寫</div>
+      }
+      @for (r of s.respondents; track r.responseId) {
+      @let a = answerOf(b, r.responseId);
+      <div class="people_row">
+        <div class="people_name" (click)="selectPerson(r.responseId)">
+          {{ r.userName }}
+          @if (a && b.scorable) {
+          <span class="score_tag" [class]="scoreClass(b, a)">{{ a.score ?? 0 }} / {{ b.point }}</span>
+          }
+        </div>
+        <div class="people_answer" [class.dim]="!a">
+          {{ a ? (b.type === 'ESSAY' ? a.text : choiceText(b, a)) : '（未作答）' }}
+        </div>
+      </div>
+      }
+      }
+      }
+      }
+      }
+      }
+      }
+      }
+      <!-- 還可以往下捲的提示（同 question 元件，但不加漸層） -->
+      @if (can_scroll_down) {
+      <div class="scroll_hint">
+        <div class="scroll_hint_icon"></div>
+      </div>
+      }
+    </div>
+
+    @if (stats && !error_message) {
+    <div class="footer">
+      @if (now_page > 1) {
+      <div class="prev" (click)="goPage(now_page - 1)"></div>
+      } @else {
+      <div class="prev" style="visibility:hidden"></div>
+      }
+      <div class="page">{{ now_page }} / {{ page_count }}</div>
+      @if (now_page < page_count) {
+      <div class="next" (click)="goPage(now_page + 1)"></div>
+      } @else {
+      <div class="next" style="visibility:hidden"></div>
+      }
+    </div>
+    }
+  </div>
+  <div class="buttons">
+    <app-button style="color: white;" [middleWidth]="['5','返回']" (click)="back()"></app-button>
+  </div>
+</div>

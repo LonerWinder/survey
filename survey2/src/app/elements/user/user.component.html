@@ -1,0 +1,12 @@
+<div class="surface">
+  <div class="block user"
+    [style.background-image]="' url(https://minotar.net/helm/' + (auth.currentUser() ?? '') + '/100.png)'"
+    (mouseenter)="tooltipVisible = true" (mouseleave)="tooltipVisible = false" (mousemove)="onMouseMove($event)"></div>
+  <app-tooltip [visible]="tooltipVisible" [x]="tooltipX" [y]="tooltipY" class="tool_tips">
+    {{auth.currentUser()}}
+  </app-tooltip>
+  <div class="block">
+    <div class="sign_face" (click)="logout()">登出</div>
+    <div class="sign_rod"></div>
+  </div>
+</div>

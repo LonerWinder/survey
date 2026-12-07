@@ -1,0 +1,77 @@
+@font-face {
+  font-family: "Minecraft";
+  src: url("/fonts/Mojangles2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.container {
+  display: flex;
+  user-select: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover:not(:disabled):not(.locked) {
+    .left {
+      background-image: url("/gui/button/button_left_highlighted.png");
+    }
+
+    .middle {
+      background-image: url("/gui/button/button_middle_highlighted.png");
+    }
+
+    .right {
+      background-image: url("/gui/button/button_right_highlighted.png");
+    }
+  }
+  &:disabled, &.locked {
+    .left {
+      background-image: url("/gui/button/button_left_disabled.png");
+    }
+
+    .middle {
+      background-image: url("/gui/button/button_middle_disabled.png");
+    }
+
+    .right {
+      background-image: url("/gui/button/button_right_disabled.png");
+    }
+  }
+}
+
+.left,
+.right {
+  height: 2.5vw;
+  background-size: cover; // 填滿容器，可能會裁切超出的部分
+  background-position: center; // 圖片置中裁切，避免重要內容被切掉
+  background-repeat: no-repeat;
+}
+
+.left {
+  background-image: url("/gui/button/button_left.png");
+  width: 2.5vw;
+}
+
+.right {
+  background-image: url("/gui/button/button_right.png");
+  width: 2.5vw;
+}
+
+.middle {
+  background-image: url("/gui/button/button_middle.png");
+  height: 2.5vw;
+  font-size: 2vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Minecraft", sans-serif;
+  background-repeat: repeat;
+  background-size: auto 2.5vw;
+  color: white;
+  white-space: nowrap; // 文字不換行
+}

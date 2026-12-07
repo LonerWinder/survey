@@ -1,0 +1,72 @@
+<div class="bg" style="gap:2vw">
+  <div class="main">
+    <div class="content">
+      @if (loading()) {
+      <div class="empty">讀取中...</div>
+      } @else if (load_error()) {
+      <div class="empty">{{ load_error() }}</div>
+      } @else {
+      @if (survey(); as s) {
+      <div class="survey_title">{{ s.survey_name }}</div>
+      @if (current; as b) {
+      <div class="block">
+        <div class="block_title">
+          {{ b.block_title }}
+          @if (b.block_type !== 'text' && (b.block_required ?? true)) {
+          <span class="required_mark">*</span>
+          }
+        </div>
+        @if (b.block_subtitle) {
+        <div class="block_subtitle">{{ b.block_subtitle }}</div>
+        }
+        @switch (b.block_type) {
+        @case ('essay') {
+        <textarea class="essay_input" [maxlength]="essay_max" [(ngModel)]="essay_answers[b.block_id]"></textarea>
+        <div class="essay_count">{{ (essay_answers[b.block_id] ?? '').length }} / {{ essay_max }}</div>
+        }
+        @case ('single_choice') {
+        @for (choice of (b.block_questions?.question_choice?.choice_choices || []); track choice.id) {
+        <div class="choice_option" (click)="selectSingle(b, choice.id)">
+          <div class="choice_marker" [class.checked]="isPicked(b, choice.id)"></div>
+          <div class="choice_text">{{ choice.text }}</div>
+        </div>
+        }
+        }
+        @case ('multiple_choice') {
+        @for (choice of (b.block_questions?.question_choice?.choice_choices || []); track choice.id) {
+        <div class="choice_option" (click)="toggleMultiple(b, choice.id)">
+          <div class="choice_marker" [class.checked]="isPicked(b, choice.id)"></div>
+          <div class="choice_text">{{ choice.text }}</div>
+        </div>
+        }
+        }
+        }
+      </div>
+      } @else {
+      <div class="empty">這份問卷還沒有題目</div>
+      }
+      }
+      }
+    </div>
+    @if (survey_length > 0) {
+    <div class="footer">
+      @if(now_page > 1) {
+      <div class="prev" (click)="now_page=now_page-1"></div>
+      }
+      @else {
+      <div class="prev" style="visibility:hidden"></div>
+      }
+      <div class="page">{{now_page}} / {{survey_length}}</div>
+      @if(now_page < survey_length) { <div class="next" (click)="now_page=now_page+1">
+    </div>
+    }
+    @else {
+    <div class="next" style="visibility:hidden"></div>
+    }
+  </div>
+  }
+</div>
+<div class="buttons">
+  <app-button style="color: white;" [middleWidth]="['5','返回']" (click)="close()"></app-button>
+</div>
+</div>

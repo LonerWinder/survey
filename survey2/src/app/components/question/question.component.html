@@ -1,0 +1,105 @@
+<div class="bg">
+  <div class="stone">
+    <div class="outline">
+      <div class="scroll_content" #scrollContent (scroll)="onScrollContentScroll()">
+        <div class="title">
+          <div class="input_title">
+            問題/標題：
+          </div>
+          <input class="input" [(ngModel)]="title">
+        </div>
+        <div class="title">
+          <div class="input_title">
+            副標題：
+          </div>
+          <input class="input" [(ngModel)]="sub_title">
+        </div>
+
+        <!-- 必填、分數（說明欄不用作答，所以沒有這些設定） -->
+        @if (type !== 'text') {
+          <div class="title">
+            <div class="input_title">
+              必填：
+            </div>
+            <div class="setting_row">
+              @if (required) {
+                <div class="check_accept" (click)="required = false"></div>
+              } @else {
+                <div class="check_reject" (click)="required = true"></div>
+              }
+              @if (scored && isChoiceType()) {
+                @if (required) {
+                  <div class="setting_label">分數：</div>
+                  <input class="input point_input" type="number" min="0" step="1" [(ngModel)]="point">
+                } @else {
+                  <div class="setting_hint">非必填的題目不計分</div>
+                }
+              }
+            </div>
+          </div>
+        }
+
+        @switch (type) {
+          @case('text'){
+            <!-- 說明欄：只有上面的標題和副標題，不需要其他欄位 -->
+          }
+          @case('essay'){
+            <div class="title">
+              <div class="input_title">
+                字數限制：
+              </div>
+              <input class="input" type="number" min="0" [(ngModel)]="essay">
+            </div>
+          }
+          @default {
+            <!-- 單選題、多選題共用同一段 -->
+            @if (showScoring) {
+              <div class="answer_hint">
+                {{ type === 'single_choice' ? '勾選 1 個正確答案' : '勾選所有正確答案（依比例給分）' }}
+              </div>
+            }
+            <div class="choice_draggable_list" cdkDropList [cdkDropListData]="choices" (cdkDropListDropped)="onChoiceDrop($event)">
+              @for (choice of choices; track choice; let i = $index) {
+                <div class="title" cdkDrag>
+                  <div class="drag_handle" cdkDragHandle></div>
+                  @if (showScoring) {
+                    <div class="input_title_point">
+                      選項 {{i + 1}}：
+                    </div>
+                    @if (choice.answer) {
+                      <div class="check_accept" (click)="toggleAnswer(i)"></div>
+                    } @else {
+                      <div class="check_reject" (click)="toggleAnswer(i)"></div>
+                    }
+                  } @else {
+                    <div class="input_title choice_input_title">
+                      選項 {{i + 1}}：
+                    </div>
+                  }
+                  <input class="input" style="width:27vw;" [(ngModel)]="choice.text">
+                  <div class="remove_choice" (click)="removeChoice(i)"></div>
+                </div>
+              }
+            </div>
+          }
+        }
+        @if (can_scroll_down) {
+          <div class="scroll_hint">
+            <div class="scroll_hint_icon"></div>
+          </div>
+        }
+      </div>
+      <!-- 錯誤訊息和按鈕放在捲動區塊外面，固定在視窗最底下，不會跟著內容捲動 -->
+      @if (error_message) {
+        <div class="error_message">{{ error_message }}</div>
+      }
+      <div class="buttons">
+        @if (isChoiceType()) {
+          <app-button style="color: white;" [middleWidth]="['5','新增選項']" (click)="addChoice()"></app-button>
+        }
+        <app-button style="color: white;" [middleWidth]="['5','取消編輯']" (click)="cancelEdit()"></app-button>
+        <app-button style="color: white;" [middleWidth]="['5', saving ? '儲存中...' : '儲存修改']" [disabled]="saving" (click)="saveEdit()"></app-button>
+      </div>
+    </div>
+  </div>
+</div>

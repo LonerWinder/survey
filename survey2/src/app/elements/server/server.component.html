@@ -1,0 +1,25 @@
+<div class="server_block">
+  <div class="server_outline" tabindex="0" (dblclick)="open()">
+    <div class="icon" style="background-image: url('/icons/{{ survey().Survey_icon }}.png'); background-size: 7vw auto;">
+      <div class="join" (click)="open()"></div>
+    </div>
+    <div class="describe">
+      <div class="name">({{ survey().survey_id }}) {{ survey().survey_name }}</div>
+      <div class="end_time">擁有者：{{survey().survey_builder}}</div>
+      <div class="start_time">開放時間：<u>{{ survey().survey_time.start_time | date:'yyyy年 MM月 dd日 HH:mm' }}</u> 至 <u>{{
+          survey().survey_time.end_time | date:'yyyy年 MM月 dd日 HH:mm' }}</u></div>
+    </div>
+    <div class="state">
+      {{ point() }}
+      <div style="height: 2vw; width: 1vw;"></div>
+    </div>
+    <div class="img-wrapper" (mouseenter)="tooltipVisible = true" (mouseleave)="tooltipVisible = false"
+      (mousemove)="onMouseMove($event)">
+      <img style="height: 2vw; width: 2vw;" [src]="state_url()">
+    </div>
+    <app-tooltip [visible]="tooltipVisible" [x]="tooltipX" [y]="tooltipY">
+      {{ state() }}
+    </app-tooltip>
+    <div style="height: 2vw; width: 2vw;"></div>
+  </div>
+</div>

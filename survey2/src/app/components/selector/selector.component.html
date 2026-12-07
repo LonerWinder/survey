@@ -1,0 +1,22 @@
+<div class="selector_outline">
+  <div class="grass_part">
+    <div class="three_part">
+      <input class="input_search" (keyup)="Twin_tower($event)" [(ngModel)]="input">
+      <app-button class="button search" (click)="change_search_by()"
+        [middleWidth]="['15','搜尋方式：'+search_bys[search_by]]"></app-button>
+    </div>
+    <div class="three_part">
+      <app-button style="color: white; z-index: 5;" (click)="change_sort()"
+        [middleWidth]="['15','排序方式：'+sort_bys[sort_by]]"></app-button>
+      <app-button style="color: white; z-index: 5;" (click)="change_direction()"
+        [middleWidth]="['15','排序方向：'+directions[direction]]"></app-button>
+    </div>
+    <div class="three_part">
+      <app-button style="color: white; z-index: 5;" (click)="change_state()"
+        [middleWidth]="['15','狀態：'+states[state]]"></app-button>
+      <app-button style="color: white; z-index: 5;" (click)="change_point()"
+        [middleWidth]="['15','類型：'+points[point]]"></app-button>
+    </div>
+  </div>
+  <div class="dirt_part"></div>
+</div>
